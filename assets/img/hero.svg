@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0d1226"/><stop offset="0.55" stop-color="#2a3a64"/><stop offset="0.85" stop-color="#7d86a8"/><stop offset="1" stop-color="#c9a79a"/>
+    </linearGradient>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2136"/><stop offset="1" stop-color="#0a0d19"/></linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#ffd27a" stop-opacity="0.9"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <ellipse cx="1150" cy="640" rx="420" ry="120" fill="url(#glow)" opacity="0.35"/>
+  <!-- far silhouettes -->
+  <g fill="#22294a" opacity="0.8">
+    <rect x="900" y="420" width="90" height="300" rx="45"/><rect x="1010" y="380" width="110" height="340" rx="55"/>
+    <rect x="1140" y="450" width="80" height="270" rx="40"/><rect x="1240" y="340" width="130" height="380" rx="65"/>
+    <rect x="1390" y="440" width="90" height="280" rx="45"/>
+  </g>
+  <!-- chimneys + tower -->
+  <g fill="url(#g)">
+    <rect x="1010" y="130" width="46" height="590"/><rect x="1000" y="120" width="66" height="22"/>
+    <rect x="1300" y="210" width="60" height="510"/><rect x="1288" y="200" width="84" height="22"/>
+    <rect x="1150" y="300" width="120" height="420"/><rect x="1130" y="290" width="160" height="18"/>
+    <rect x="880" y="360" width="100" height="360" rx="6"/>
+    <rect x="1420" y="360" width="150" height="360"/>
+    <rect x="700" y="520" width="170" height="200"/>
+    <rect x="1170" y="180" width="14" height="120"/><rect x="1240" y="150" width="10" height="150"/>
+  </g>
+  <!-- pipes -->
+  <g stroke="#10142a" stroke-width="12" fill="none"><path d="M980 560H1150M1270 520H1420M870 620H1150"/></g>
+  <!-- lights -->
+  <g fill="#ffd27a">
+    <circle cx="1030" cy="260" r="3"/><circle cx="1030" cy="330" r="3"/><circle cx="1030" cy="400" r="3"/>
+    <circle cx="1325" cy="280" r="3"/><circle cx="1325" cy="360" r="3"/><circle cx="1210" cy="360" r="4"/><circle cx="1180" cy="440" r="4"/>
+    <circle cx="1240" cy="440" r="4"/><circle cx="1210" cy="520" r="4"/><circle cx="1450" cy="430" r="4"/><circle cx="1500" cy="430" r="4"/>
+    <circle cx="1450" cy="510" r="4"/><circle cx="1500" cy="510" r="4"/><circle cx="930" cy="440" r="3"/><circle cx="930" cy="520" r="3"/>
+    <circle cx="760" cy="580" r="3"/><circle cx="810" cy="580" r="3"/><circle cx="760" cy="640" r="3"/>
+  </g>
+  <!-- ground -->
+  <rect y="720" width="1600" height="180" fill="#080b16"/>
+  <g fill="#1a2136"><rect x="760" y="760" width="180" height="40"/><rect x="1000" y="780" width="260" height="30"/><rect x="1320" y="770" width="200" height="40"/></g>
+  <g fill="#ffd27a" opacity="0.8"><circle cx="800" cy="780" r="3"/><circle cx="1060" cy="795" r="3"/><circle cx="1390" cy="790" r="3"/></g>
+</svg>
