@@ -466,7 +466,7 @@ p {
   align-items: center;
   min-height: 813px;
   color: #fff;
-  background: #0a0b14 url("../assets/img/mainImg.avif") center/cover no-repeat;
+  background: #0a0b14 url("../assets/img/BON\ SLIDER\ IMAGE.png") center/cover no-repeat;
 }
 
 .hero::before,
@@ -526,7 +526,7 @@ p {
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 40px), 0 100%);
   padding: 130px 0 130px;
   color: #fff;
-  background: #0a0b14 url("../assets/img/hero.svg") center 40%/cover no-repeat;
+  background: #0a0b14 url("../assets/img/BON\ SLIDER\ IMAGE.png") center 40%/cover no-repeat;
 }
 
 .banner .container {
@@ -741,6 +741,26 @@ p {
   z-index: 1;
 }
 
+.slant.photo {
+  padding: 0;
+}
+
+.slant.photo::before {
+  display: none;
+}
+
+.slant.photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: cover;
+  clip-path: none;
+  background: transparent;
+  filter: none;
+  opacity: 1;
+}
+
 .split h2 {
   margin-bottom: 20px;
 }
@@ -875,7 +895,7 @@ p {
   position: absolute;
   inset: 0;
   opacity: 0.18;
-  background: repeating-linear-gradient(45deg, transparent 0 18px, rgba(255, 255, 255, 0.5) 19px 20px);
+  background: url("../assets/img/BON\ HOME\ PAGE\ ABOUT\ US\ IMAGE.png") center/cover no-repeat;
 }
 
 .ph svg {

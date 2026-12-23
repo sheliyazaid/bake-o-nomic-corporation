@@ -102,9 +102,12 @@ const R = {
   split(el) {
     const d = el.dataset, list = d.list ? `<ul class="checks">${d.list.split("|").map((x) => `<li>${icon("check")}${x}</li>`).join("")}</ul>` : "";
     const body = d.process !== undefined ? R.process() : "";
+    const image = d.image
+      ? `<img src="${d.image}" alt="${d.alt || d.kicker || ""}">`
+      : ph(d.icon || "factory");
     el.classList.toggle("rev", d.rev !== undefined);
     return `<div class="container"><div class="split ${d.rev !== undefined ? "rev" : ""}">
-      <div class="split-img slant" ${anim(d.rev !== undefined ? "fadeInRight" : "fadeInLeft")}>${ph(d.icon || "factory")}</div>
+      <div class="split-img slant ${d.image ? "photo" : ""}" ${anim(d.rev !== undefined ? "fadeInRight" : "fadeInLeft")}>${image}</div>
       <div ${anim(d.rev !== undefined ? "fadeInLeft" : "fadeInRight")}><span class="kicker">${d.kicker}</span><h2>${d.title}</h2><p>${d.text}</p>${list}${body}
       ${d.btn ? `<a class="btn" href="${d.href}">${d.btn}</a>` : ""}</div></div></div>`;
   },

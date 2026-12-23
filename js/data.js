@@ -4,9 +4,9 @@ const SITE = {
   name: "Bake-O-Nomics",
   full: "Bake-O-Nomics Corporation",
   tagline: "Biscuit & bakery machinery, engineered for continuous production, consistent quality and low running cost.",
-  address: "Plot No. 00, Industrial Area, Your City, India",
-  email: "info@bakeonomics.example",
-  phone: "+91 00000 00000",
+  address: "No. 1 M & N Industriasl Estate, Off Western Express Highway, Mira 401107.",
+  email: "bakeonomic@gmail.com",
+  phone: "+ 91 82910 20226",
   hours: "Mon – Sat: 9:00 AM – 6:00 PM",
   mapQuery: "India",
 };
