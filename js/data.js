@@ -29,58 +29,64 @@ const CATEGORIES = [
 
 const MACHINES = [
   {
-    slug: "boleto-rotary-moulder-bm-600", name: "Boleto Rotary Moulder BM-600", cat: "moulding", series: "Boleto Series", icon: "cutter",
-    short: "Hard-dough rotary moulder for crisp, uniformly shaped biscuits.",
-    desc: "The flagship of our Boleto Series. A heavy-duty rotary moulder with precision-engraved dies, delivering exact weight and shape at high speed. Quick die change and a servo-driven feed keep downtime low.",
-    capacity: "Up to 1,200 kg/hr",
-    features: ["Servo-driven roller feed for accurate weight", "Quick-change engraved die rollers", "Adjustable scrap return system", "Food-grade SS 304 contact parts"],
-    specs: { "Capacity": "Up to 1,200 kg/hr", "Band width": "600 mm", "Power": "7.5 kW", "Material": "SS 304 contact parts", "Control": "PLC with HMI touch panel", "Dimensions (L×W×H)": "3200 × 1100 × 1600 mm" },
-    apps: ["Marie", "Glucose", "Cream biscuits", "Crackers"],
+    slug: "horizontal-spindle-mixer-hsm", name: "Horizontal Spindle Mixer", cat: "mixing", series: "Wonder Bake Series",
+    short: "Mixers designed to produce consistent dough for hard, semi-hard, and soft biscuits.",
+    desc: "A heavy-duty horizontal spindle mixer designed to produce uniform dough with controlled mixing action for hard, semi-hard and soft biscuit recipes.",
+    capacity: "Model dependent",
+    features: ["Consistent and uniform mixing", "Suitable for hard, semi-hard and soft dough", "Heavy-duty construction", "Easy bowl discharge and cleaning"],
+    specs: { "Machine type": "Horizontal spindle mixer", "Application": "Hard, semi-hard and soft biscuits", "Construction": "Food-grade contact parts", "Discharge": "Controlled dough discharge", "Control": "Operator-friendly control panel" },
+    apps: ["Hard biscuits", "Semi-hard biscuits", "Soft biscuits", "Cream biscuits"],
+    img: "assets/products/featuredProducts/550 HSM.png",
   },
   {
-    slug: "boleto-tunnel-oven-bo-40", name: "Boleto Gas Tunnel Oven BO-40", cat: "baking", series: "Boleto Series", icon: "oven",
-    short: "Direct gas-fired tunnel oven with multi-zone temperature control.",
-    desc: "A modular tunnel oven designed for uniform baking across the full belt width. Independent top and bottom heat control, efficient exhaust handling and low gas consumption make it ideal for continuous biscuit lines.",
-    capacity: "Up to 1,000 kg/hr",
-    features: ["Multi-zone temperature control", "Direct gas-fired burners with flame safety", "Insulated modules for low heat loss", "Adjustable damper and exhaust control"],
-    specs: { "Capacity": "Up to 1,000 kg/hr", "Oven length": "40 m (modular)", "Belt width": "600 / 800 mm", "Fuel": "Natural gas / LPG", "Max temperature": "300 °C", "Control": "PLC with HMI touch panel" },
-    apps: ["Hard biscuits", "Crackers", "Cookies", "Rusk"],
+    slug: "vertical-spindle-mixer-vsm", name: "Vertical Spindle Mixer", cat: "mixing", series: "Wonder Bake Series", icon: "mixer",
+    short: "Mixers engineered to create uniform dough for hard, semi-hard, and soft biscuits.",
+    desc: "A vertical spindle mixer engineered to combine ingredients evenly and develop uniform dough for hard, semi-hard and soft biscuit production.",
+    capacity: "Model dependent",
+    features: ["Uniform dough development", "Suitable for multiple biscuit dough types", "Stable and efficient mixing action", "Easy operation and maintenance"],
+    specs: { "Machine type": "Vertical spindle mixer", "Application": "Hard, semi-hard and soft biscuits", "Construction": "Food-grade contact parts", "Mixing": "Vertical spindle action", "Control": "Operator-friendly control panel" },
+    apps: ["Hard biscuits", "Semi-hard biscuits", "Soft biscuits", "Cookies"],
+    img: "assets/products/featuredProducts/550 VSM.png",
   },
   {
-    slug: "horizontal-dough-mixer-hm-250", name: "Horizontal Dough Mixer HM-250", cat: "mixing", series: "", icon: "mixer",
-    short: "Heavy-duty horizontal mixer for hard and semi-hard biscuit dough.",
-    desc: "Twin-shaft sigma blades knead dough thoroughly in short cycles. A hydraulic tilting bowl discharges quickly, and a jacketed bowl option controls dough temperature.",
-    capacity: "250 kg per batch",
-    features: ["Twin sigma blades for fast kneading", "Hydraulic bowl tilting", "Optional temperature-controlled jacket", "Safety interlocked cover"],
-    specs: { "Batch size": "250 kg", "Mixing time": "15 – 25 min", "Motor": "15 kW", "Material": "SS 304 bowl and blades", "Discharge": "Hydraulic tilt" },
-    apps: ["Marie", "Glucose", "Crackers"],
+    slug: "dfa-soft-dough", name: "DFA - Soft Dough", cat: "moulding", series: "Wonder Bake Series", icon: "conveyor",
+    short: "Designed for smooth and consistent feeding of soft dough to the forming machine for efficient production.",
+    desc: "A soft-dough feeding system designed to transfer dough smoothly and consistently to the forming machine for stable, efficient biscuit production.",
+    capacity: "Line dependent",
+    features: ["Smooth and consistent soft-dough feeding", "Uniform supply to the forming machine", "Gentle dough handling", "Easy integration with biscuit lines"],
+    specs: { "Machine type": "Dough feeding arrangement", "Application": "Soft dough", "Dough handling": "Smooth and controlled feed", "Integration": "Forming machine compatible", "Construction": "Food-grade contact parts" },
+    apps: ["Soft-dough biscuits", "Cookies", "Deposited biscuits"],
+    img: "assets/products/featuredProducts/DFA-SD.png",
   },
   {
-    slug: "planetary-mixer-pm-100", name: "Planetary Mixer PM-100", cat: "mixing", series: "", icon: "mixer",
-    short: "Versatile planetary mixer for soft dough, batters and creams.",
-    desc: "Three-attachment planetary mixer with variable speed drive. Suited to cookie dough, cake batters and cream fillings in small to mid-size bakeries.",
-    capacity: "100 L bowl",
-    features: ["Variable speed drive", "Whisk, beater and hook attachments", "Removable SS 304 bowl", "Emergency stop and guard switch"],
-    specs: { "Bowl capacity": "100 L", "Speed": "Variable, 30 – 180 rpm", "Motor": "5.5 kW", "Material": "SS 304" },
-    apps: ["Cookies", "Cakes", "Cream filling"],
+    slug: "dfa-hard-dough", name: "DFA - Hard Dough", cat: "moulding", series: "Wonder Bake Series", icon: "conveyor",
+    short: "Engineered for optimal feeding of hard dough into the forming machine, ensuring uniform distribution.",
+    desc: "A hard-dough feeding system engineered for optimal dough transfer into the forming machine, providing uniform distribution and reliable line operation.",
+    capacity: "Line dependent",
+    features: ["Uniform hard-dough distribution", "Reliable feeding to the forming machine", "Controlled dough handling", "Easy integration with biscuit lines"],
+    specs: { "Machine type": "Dough feeding arrangement", "Application": "Hard dough", "Dough handling": "Uniform and controlled feed", "Integration": "Forming machine compatible", "Construction": "Food-grade contact parts" },
+    apps: ["Hard-dough biscuits", "Crackers", "Marie biscuits"],
+    img: "assets/products/featuredProducts/DFA-HD.png",
   },
   {
-    slug: "wire-cut-cookie-machine-wc-400", name: "Wire-Cut Cookie Machine WC-400", cat: "moulding", series: "", icon: "cutter",
-    short: "Wire-cut and depositing machine for soft, rich cookie dough.",
-    desc: "Produces drop and wire-cut cookies with chips, nuts or fruit pieces. Interchangeable nozzles and a programmable cut length give wide product flexibility.",
-    capacity: "Up to 400 kg/hr",
-    features: ["Interchangeable nozzle plates", "Programmable cut length", "Gentle feed for inclusions", "Easy-clean hopper"],
-    specs: { "Capacity": "Up to 400 kg/hr", "Band width": "400 mm", "Power": "5 kW", "Material": "SS 304 contact parts" },
-    apps: ["Choco-chip cookies", "Butter cookies", "Fruit cookies"],
+    slug: "bfs-rotary-moulder-panner", name: "BFS– Rotary Moulder & Panner", cat: "moulding", series: "Wonder Bake Series", icon: "cutter",
+    short: "Designed for accurate and consistent shaping of biscuit dough, ensuring uniformity and efficient production.",
+    desc: "The BFS rotary moulder and panner combination is designed for accurate shaping and consistent positioning of biscuit dough for uniform, efficient production.",
+    capacity: "Line dependent",
+    features: ["Accurate biscuit shaping", "Consistent dough transfer", "Uniform production output", "Easy changeover for product formats"],
+    specs: { "Machine type": "Rotary moulder with panner", "Application": "Biscuit dough shaping", "Output": "Consistent and uniform pieces", "Line integration": "Forming and panning system", "Construction": "Food-grade contact parts" },
+    apps: ["Marie biscuits", "Glucose biscuits", "Cream biscuits", "Crackers"],
+    img: "assets/products/featuredProducts/BFS-RM&P.png",
   },
   {
-    slug: "rotary-cutter-rc-500", name: "Rotary Cutter RC-500", cat: "moulding", series: "", icon: "cutter",
-    short: "Laminating and rotary cutting line for crackers and cream crackers.",
-    desc: "A sheeting, laminating and cutting line with gauge rolls for accurate thickness. Gives crisp layers and clean cuts for crackers and savoury biscuits.",
-    capacity: "Up to 800 kg/hr",
-    features: ["Multi-stage gauge rolls", "Laminator with adjustable layers", "Quick-change cutting rollers", "Automatic scrap return"],
-    specs: { "Capacity": "Up to 800 kg/hr", "Band width": "500 mm", "Power": "9 kW", "Control": "VFD with HMI" },
-    apps: ["Cream crackers", "Salted crackers", "Marie"],
+    slug: "bcs-laminator", name: "BCS – Laminator", cat: "moulding", series: "Wonder Bake Series", icon: "layers",
+    short: "Ensures precise cutting and uniform shaping of laminated biscuit dough.",
+    desc: "The BCS laminator provides controlled laminating, precise cutting and uniform shaping of laminated biscuit dough for consistent product quality.",
+    capacity: "Line dependent",
+    features: ["Precise laminated-dough cutting", "Uniform shaping", "Controlled dough lamination", "Stable and efficient line operation"],
+    specs: { "Machine type": "Biscuit laminator", "Application": "Laminated biscuit dough", "Process": "Laminate, cut and shape", "Line integration": "Sheeting and forming line", "Construction": "Food-grade contact parts" },
+    apps: ["Cream crackers", "Salted crackers", "Laminated biscuits"],
+    img: "assets/products/featuredProducts/BCS-LM.png",
   },
   {
     slug: "electric-tunnel-oven-eo-30", name: "Electric Tunnel Oven EO-30", cat: "baking", series: "", icon: "oven",
@@ -90,6 +96,7 @@ const MACHINES = [
     features: ["Independent top and bottom zones", "Digital temperature controllers", "Compact modular design", "Low maintenance heating elements"],
     specs: { "Capacity": "Up to 400 kg/hr", "Oven length": "30 m (modular)", "Belt width": "400 mm", "Power": "90 kW", "Max temperature": "280 °C" },
     apps: ["Cookies", "Hard biscuits", "Wafers"],
+    img: "",
   },
   {
     slug: "cooling-conveyor-cc-60", name: "Cooling Conveyor CC-60", cat: "cooling", series: "", icon: "conveyor",
@@ -99,6 +106,7 @@ const MACHINES = [
     features: ["Adjustable belt speed", "Optional forced-air cooling", "Food-grade belt", "Smooth transfer from oven"],
     specs: { "Length": "60 m (modular)", "Belt width": "600 mm", "Power": "3.7 kW", "Belt": "Food-grade PU / mesh" },
     apps: ["All baked biscuits"],
+    img: "",
   },
   {
     slug: "cream-sandwiching-machine-cs-300", name: "Cream Sandwiching Machine CS-300", cat: "finishing", series: "", icon: "cream",
@@ -108,6 +116,7 @@ const MACHINES = [
     features: ["Accurate cream weight control", "Single and double lane options", "Automatic biscuit feeding", "Quick changeover"],
     specs: { "Output": "Up to 300 pcs/min", "Lanes": "2 / 3 / 4", "Power": "4 kW", "Material": "SS 304 contact parts" },
     apps: ["Cream biscuits", "Sandwich cookies"],
+    img: "",
   },
   {
     slug: "flow-wrap-packing-machine-fw-250", name: "Flow Wrap Packing Machine FW-250", cat: "packing", series: "", icon: "pack",
@@ -117,6 +126,7 @@ const MACHINES = [
     features: ["Servo-driven sealing jaws", "Colour-mark film registration", "Inline date coder", "Touch-screen HMI"],
     specs: { "Speed": "Up to 250 packs/min", "Film width": "Up to 450 mm", "Power": "6 kW", "Control": "PLC with HMI" },
     apps: ["Biscuit rolls", "Cookies", "Wafers", "Bakery snacks"],
+    img: "",
   },
   {
     slug: "biscuit-stacker-bs-120", name: "Biscuit Stacker BS-120", cat: "cooling", series: "", icon: "conveyor",
@@ -126,6 +136,7 @@ const MACHINES = [
     features: ["Gentle biscuit handling", "Adjustable stack count", "Easy line integration", "Minimal breakage"],
     specs: { "Speed": "Up to 120 stacks/min", "Power": "1.5 kW", "Material": "SS 304 / anodised aluminium" },
     apps: ["Round biscuits", "Rectangular biscuits"],
+    img: "",
   },
 ];
 
@@ -142,9 +153,9 @@ const WHY = [
 ];
 
 const VALUES = [
-  { icon: "stars", title: "Our Mission", text: "To give every bakery access to reliable, efficient machinery that makes consistent biscuits at a fair cost." },
-  { icon: "medal", title: "Our Vision", text: "To be the most trusted biscuit machinery partner, known for quality build and honest service." },
-  { icon: "check", title: "Our Values", text: "Honest work, precise engineering, and standing behind every machine we deliver." },
+  { icon: "stars", title: "Our Mission", text: "To deliver reliable, efficient and cost-effective biscuit manufacturing machinery that helps our customers improve productivity and achieve consistent results." },
+  { icon: "medal", title: "Our Vision", text: "To become a globally trusted name in baking technology through engineering innovation, manufacturing excellence and customerfocused solutions." },
+  { icon: "check", title: "Our Values", text: "Quality, integrity, precision, innovation and customer commitment guide every decision we make and every machine we manufacture." },
 ];
 
 const PROCESS = [
@@ -156,9 +167,9 @@ const PROCESS = [
 ];
 
 const COUNTERS = [
-  { n: 1200, suffix: "+", label: "Machines Installed" },
-  { n: 25, suffix: "+", label: "Years Experience" },
-  { n: 18, suffix: "+", label: "Countries Served" },
+  { n: 900, suffix: "+", label: "Machines Installed" },
+  { n: 99, suffix: "%", label: "Satisfaction" },
+  { n: 15, suffix: "+", label: "Countries Served" },
 ];
 
 const CLIENTS = ["GoldenCrust", "CrispCo", "BakeWell", "SweetBite", "Wheatfield", "Crunchy Co."];

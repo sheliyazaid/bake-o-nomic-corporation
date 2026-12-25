@@ -7,6 +7,9 @@ const ph = (n, cls = "") => `<div class="ph ${cls}">${icon(n)}</div>`; /* swap f
 const anim = (a, d = 0) => `data-anim="${a}" data-delay="${d}"`;
 const catName = (id) => (CATEGORIES.find((c) => c.id === id) || {}).name || "";
 const slug = () => new URLSearchParams(location.search).get("slug");
+const machineImage = (m, cls = "") => m.img
+  ? `<div class="ph ${cls}"><img src="${m.img}" alt="${m.name}"></div>`
+  : ph(m.icon, cls);
 
 const logo = () => `<a class="logo" href="index.html" aria-label="${SITE.full}"><img src="assets/img/logo.webp" alt="${SITE.full}" width="2000" height="189"></a>`;
 
@@ -19,8 +22,8 @@ const catCard = (c, i = 0) => `<article class="card" ${anim("fadeInUp", (i % 3) 
   <div class="card-body"><p>${MACHINES.filter((m) => m.cat === c.id).length} machine models available. Configured to your capacity and product.</p>
   <a class="btn" href="machines.html?cat=${c.id}">Learn More</a></div></article>`;
 
-const machineCard = (m, i = 0) => `<article class="card" data-cat="${m.cat}" ${anim("fadeInUp", (i % 3) * 150)}>
-  ${ph(m.icon)}
+const machineCard = (m, i = 0) => `<article class="card featured-card" data-cat="${m.cat}" ${anim("fadeInUp", (i % 3) * 150)}>
+  ${machineImage(m)}
   <div class="card-body"><span class="tag">${m.series || catName(m.cat)}</span><h3>${m.name}</h3>
   <p>${m.short}</p><div class="cap">Capacity: <b>${m.capacity}</b></div>
   <a class="btn" href="machine.html?slug=${m.slug}">View Details</a></div></article>`;
@@ -54,7 +57,10 @@ const R = {
           <button class="btn" type="submit">Subscribe</button></form></div>
     </div>
     <div class="bottom"><span>Copyright ©${new Date().getFullYear()} ${SITE.full}. All rights reserved.</span>
-      <ul><li><a href="#">Term of use</a></li><li><a href="#">Privacy policy</a></li></ul></div></div></footer>`,
+      <ul><li><a href="#">Term of use</a></li><li><a href="#">Privacy policy</a></li></ul></div></div></footer>
+    <button class="back-to-top" type="button" aria-label="Back to top" title="Back to top" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6" /></svg>
+    </button>`,
 
   help: () => `<section class="help"><div class="container"><div ${anim("fadeInLeft")}><span class="kicker">Need help?</span>
     <h3>Planning a new biscuit line or upgrading an old one? Talk to our engineers.</h3></div>
@@ -73,9 +79,9 @@ const R = {
   values: () => `<div class="container"><div class="grid-3">${VALUES.map(iconBox).join("")}</div></div>`,
 
   categories: () => `<div class="container"><div class="sec-head" ${anim("fadeInUp")}><span class="kicker">Our machines</span>
-    <h2>Everything your biscuit line needs, from dough to packing</h2>
-    <p>Choose a single machine or let us plan the complete line for your capacity.</p></div>
-    <div class="cards">${CATEGORIES.map(catCard).join("")}</div></div>`,
+    <h2>Featured Products</h2>
+    <p>Explore our key biscuit production machines, engineered for consistent performance and efficient production.</p></div>
+    <div class="cards">${MACHINES.slice(0, 6).map(machineCard).join("")}</div></div>`,
 
   machines: () => `<div class="container"><div class="filterbar" ${anim("fadeIn")}>
     <div class="filters" role="tablist" aria-label="Filter machines">
@@ -85,10 +91,11 @@ const R = {
     <div class="cards" id="machine-grid">${MACHINES.map(machineCard).join("")}</div><p class="empty" hidden>No machines in this category yet.</p></div>`,
 
   stats(el) {
-    const t = el.dataset.title || "Biscuit manufacturers trust " + SITE.name + " for their production lines";
+    const t = el.dataset.title || "Biscuit manufacturers rely on " + SITE.name + " for their production line needs.";
     return `<div class="container"><div ${anim("fadeInUp")}><span class="big-num"><span data-count="${COUNTERS[0].n}" data-suffix="+">0</span>
       <svg viewBox="0 0 200 16" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M2 10C40 3 100 2 198 6"/></svg></span>
-      <h2>${t}</h2><p>From a single mixer to a fully automatic plant, our machines are running in bakeries and biscuit factories around the world.</p></div>
+      <h2>${t}</h2><p>We utilize manufacturing expertise and engineering skills to offer machinery that helps biscuit
+manufacturers achieve efficient, scalable, and reliable production operations.</p></div>
       <div class="counters">${COUNTERS.map((c, i) => `<div class="counter" ${anim("fadeInUp", i * 200)}><b><span data-count="${c.n}" data-suffix="${c.suffix}">0</span></b><span>${c.label}</span></div>`).join("")}</div></div>`;
   },
 
@@ -108,7 +115,7 @@ const R = {
     el.classList.toggle("rev", d.rev !== undefined);
     return `<div class="container"><div class="split ${d.rev !== undefined ? "rev" : ""}">
       <div class="split-img slant ${d.image ? "photo" : ""}" ${anim(d.rev !== undefined ? "fadeInRight" : "fadeInLeft")}>${image}</div>
-      <div ${anim(d.rev !== undefined ? "fadeInLeft" : "fadeInRight")}><span class="kicker">${d.kicker}</span><h2>${d.title}</h2><p>${d.text}</p>${list}${body}
+      <div ${anim(d.rev !== undefined ? "fadeInLeft" : "fadeInRight")}><span class="kicker">${d.kicker || d.alpha}</span><h2>${d.title}</h2><p>${d.text}</p>${list}${body}
       ${d.btn ? `<a class="btn" href="${d.href}">${d.btn}</a>` : ""}</div></div></div>`;
   },
 
@@ -141,8 +148,8 @@ const R = {
     document.title = `${m.name} – ${SITE.full}`;
     const b = $('[data-render="banner"]'); b.dataset.title = m.name; b.dataset.current = m.name;
     return `<div class="container"><div class="detail">
-      <div class="gallery" ${anim("fadeInLeft")}><div class="main">${ph(m.icon, "main")}</div>
-        <div class="thumbs">${[0, 1, 2, 3].map((i) => `<button class="${i ? "" : "active"}" aria-label="View ${i + 1}">${ph(m.icon)}</button>`).join("")}</div></div>
+      <div class="gallery" ${anim("fadeInLeft")}>${machineImage(m, "main")}
+        <div class="thumbs">${[0, 1, 2, 3].map((i) => `<button class="${i ? "" : "active"}" aria-label="View ${i + 1}">${machineImage(m)}</button>`).join("")}</div></div>
       <div ${anim("fadeInRight")}><div class="meta"><span class="tag">${m.series || catName(m.cat)}</span></div>
         <h1>${m.name}</h1><div class="cap">Capacity: <b>${m.capacity}</b></div><p>${m.desc}</p>
         <h4>Key features</h4><ul class="checks">${m.features.map((f) => `<li>${icon("check")}${f}</li>`).join("")}</ul>

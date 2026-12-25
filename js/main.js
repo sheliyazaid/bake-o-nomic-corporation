@@ -22,6 +22,16 @@
   $$("[data-anim]").forEach((el) => io.observe(el));
 })();
 
+/* Back to top */
+(() => {
+  const btn = $(".back-to-top");
+  if (!btn) return;
+  const updateVisibility = () => { btn.hidden = window.scrollY < 320; };
+  window.addEventListener("scroll", updateVisibility, { passive: true });
+  updateVisibility();
+  btn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+})();
+
 /* Count-up numbers */
 (() => {
   const io = new IntersectionObserver((entries) => entries.forEach((en) => {

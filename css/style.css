@@ -202,6 +202,38 @@ p {
   justify-content: center;
 }
 
+.back-to-top {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  background: var(--primary);
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(10, 11, 20, 0.24);
+  cursor: pointer;
+  transition: background var(--ease), transform var(--ease);
+}
+
+.back-to-top[hidden] {
+  display: none;
+}
+
+.back-to-top:hover {
+  background: var(--primary-dark);
+  transform: translateY(-3px);
+}
+
+.back-to-top svg {
+  width: 22px;
+  height: 22px;
+}
+
 /* ---------- Animations (Elementor equivalents) ---------- */
 [data-anim] {
   opacity: 0;
@@ -844,6 +876,22 @@ p {
   aspect-ratio: 16 / 10;
 }
 
+.featured-card .ph {
+  clip-path: none;
+  background: #fff;
+  border-bottom: 1px solid #eee;
+}
+
+.featured-card .ph::before {
+  display: none;
+}
+
+.featured-card .ph img,
+.gallery .main img {
+  object-fit: contain;
+  background: #fff;
+}
+
 .card-body {
   padding: 24px;
   display: flex;
@@ -879,6 +927,33 @@ p {
 
 .cap b {
   color: var(--primary);
+}
+
+/* Our process: photo ke saath slant shape wapas */
+[data-process] .slant.photo {
+  padding: 0 34px 26px 0;
+}
+
+[data-process] .slant.photo::before {
+  display: block;
+}
+
+[data-process] .slant.photo img {
+  aspect-ratio: 4 / 3.1;
+  clip-path: polygon(0 0, 86% 0, 100% 100%, 14% 100%);
+}
+
+[data-kicker] .slant.photo {
+  padding: 0 34px 26px 0;
+}
+
+[data-kicker] .slant.photo::before {
+  display: block;
+}
+
+[data-kicker] .slant.photo img {
+  aspect-ratio: 4 / 3.1;
+  clip-path: polygon(0 0, 86% 0, 100% 100%, 14% 100%);
 }
 
 /* Placeholder image (replace with real <img>) */
@@ -977,7 +1052,7 @@ p {
   position: relative;
   padding: 130px 0;
   color: #fff;
-  background: #0a0b14 url("../assets/img/hero.svg") center 70%/cover fixed;
+  background: #0a0b14 url("../assets/img/Bake-o-nomic\ Biscuit\ Factory\ Campus.png") center 70%/cover fixed;
 }
 
 .band-img::before {
